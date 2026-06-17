@@ -1,0 +1,50 @@
+# ============================================================
+# .gitignore — KAMI CO. Template Base
+# NUNCA remova as linhas de .env — elas protegem credenciais.
+# ============================================================
+
+# Variáveis de ambiente — NUNCA enviar ao GitHub
+.env
+.env.local
+.env.*.local
+
+# Dependências
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Build
+.next/
+out/
+dist/
+build/
+*.egg-info/
+
+# Banco de dados local
+*.db
+*.sqlite
+*.sqlite3
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
