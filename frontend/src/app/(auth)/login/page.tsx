@@ -35,8 +35,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-8">
+    <div className="min-h-screen flex items-center justify-center bg-cream px-4 py-8">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-6 md:p-8">
         <div className="mb-8 text-center">
           <h1 className="font-display text-3xl text-charcoal">KAMI CO.</h1>
           <p className="font-sans text-charcoal-light text-sm mt-1">Acesse sua conta</p>

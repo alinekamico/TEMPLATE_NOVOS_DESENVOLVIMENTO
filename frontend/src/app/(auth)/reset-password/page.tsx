@@ -24,8 +24,8 @@ export default function ResetPasswordPage() {
 
   if (sent) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8 text-center">
+      <div className="min-h-screen flex items-center justify-center bg-cream px-4 py-8">
+        <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-6 md:p-8 text-center">
           <h2 className="text-xl font-semibold text-gray-900 mb-2">Verifique seu e-mail</h2>
           <p className="text-gray-500 text-sm">
             Se o e-mail estiver cadastrado, você receberá as instruções para redefinir sua senha.
@@ -39,8 +39,8 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+    <div className="min-h-screen flex items-center justify-center bg-cream px-4 py-8">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-6 md:p-8">
         <div className="mb-6">
           <h1 className="text-xl font-bold text-gray-900">Redefinir senha</h1>
           <p className="text-gray-500 text-sm mt-1">

@@ -377,6 +377,130 @@ Todo sistema da KAMI CO. deve seguir este design system extraído do Brandbook o
 
 ---
 
+## 13b. Responsividade — obrigatório em todas as telas
+
+**Todo sistema KAMI CO. deve funcionar perfeitamente em celular, tablet e desktop.** O colaborador acessa pelo notebook, mas gestores e outros usuários frequentemente acessam pelo celular.
+
+### Breakpoints Tailwind a usar
+
+| Prefixo | Largura | Dispositivo |
+|---------|---------|-------------|
+| (sem prefixo) | 0px+ | Celular — sempre o ponto de partida |
+| `sm:` | 640px+ | Celular grande |
+| `md:` | 768px+ | Tablet |
+| `lg:` | 1024px+ | Notebook |
+| `xl:` | 1280px+ | Desktop |
+
+> **Regra de ouro: mobile-first.** Escreva o estilo base para celular e use prefixos para telas maiores. Nunca ao contrário.
+
+### Layout responsivo padrão
+
+**Com sidebar (sistemas com múltiplos módulos):**
+```tsx
+<div className="flex min-h-screen">
+  {/* Sidebar: oculta no mobile, visível a partir do lg */}
+  <aside className="hidden lg:flex lg:w-60 flex-col bg-charcoal fixed inset-y-0">
+    {/* conteúdo da sidebar */}
+  </aside>
+
+  {/* Conteúdo principal: margem zero no mobile, margem da sidebar no lg */}
+  <main className="flex-1 lg:ml-60 min-h-screen bg-cream">
+    {/* Header mobile com botão de menu hamburguer */}
+    <header className="lg:hidden flex items-center justify-between bg-charcoal px-4 py-3">
+      <span className="font-display text-white text-lg">KAMI CO.</span>
+      <button>{/* ícone Menu */}</button>
+    </header>
+    <div className="px-4 py-6 md:px-6 md:py-8">
+      {/* conteúdo */}
+    </div>
+  </main>
+</div>
+```
+
+**Sem sidebar (telas simples):**
+```tsx
+<div className="min-h-screen bg-cream px-4 py-6 md:px-6 md:py-8 lg:px-8">
+  <div className="max-w-7xl mx-auto">
+    {/* conteúdo */}
+  </div>
+</div>
+```
+
+### Componentes responsivos
+
+**Grid de cards:**
+```tsx
+{/* 1 coluna no mobile, 2 no tablet, 3 no desktop */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div className="bg-white rounded-xl border border-cream-dark p-4 md:p-6">
+    {/* card */}
+  </div>
+</div>
+```
+
+**Header de página:**
+```tsx
+{/* Empilhado no mobile, lado a lado no desktop */}
+<div className="flex flex-col gap-3 mb-6 sm:flex-row sm:items-center sm:justify-between">
+  <div>
+    <h1 className="font-display text-xl md:text-2xl text-charcoal">Título</h1>
+    <p className="font-sans text-sm text-charcoal-light mt-1">Descrição</p>
+  </div>
+  <button className="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-sans font-medium px-4 py-2 rounded-lg text-sm transition">
+    + Nova ação
+  </button>
+</div>
+```
+
+**Tabela responsiva — scroll horizontal no mobile:**
+```tsx
+<div className="bg-white rounded-xl border border-cream-dark overflow-hidden">
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm font-sans min-w-[600px]">
+      {/* thead e tbody normais */}
+    </table>
+  </div>
+</div>
+```
+
+**Formulário responsivo:**
+```tsx
+{/* 1 coluna no mobile, 2 colunas no tablet */}
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div>
+    <label className="block text-sm font-medium text-charcoal mb-1 font-sans">Campo</label>
+    <input className="w-full border border-cream-dark rounded-lg px-3 py-2 text-sm bg-cream focus:outline-none focus:ring-2 focus:ring-brand-600" />
+  </div>
+</div>
+```
+
+**Botões de ação em formulários:**
+```tsx
+{/* Empilhados no mobile, lado a lado no desktop */}
+<div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end mt-6">
+  <button className="w-full sm:w-auto border border-charcoal text-charcoal px-4 py-2 rounded-lg text-sm font-sans">
+    Cancelar
+  </button>
+  <button className="w-full sm:w-auto bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-sans">
+    Salvar
+  </button>
+</div>
+```
+
+### Regras de responsividade que o Claude deve seguir
+
+- **Nunca use larguras fixas em pixels** — use `w-full`, `max-w-*`, `min-w-*` ou porcentagens
+- **Todo formulário** deve ter campos em coluna única no mobile (`grid-cols-1`) e expandir no tablet (`md:grid-cols-2`)
+- **Toda tabela** deve ter `overflow-x-auto` no container e `min-w-[600px]` na tabela para scroll horizontal no mobile
+- **Toda sidebar** deve ser `hidden` no mobile e aparecer em `lg:flex`
+- **Todo modal** deve ocupar `w-full` no mobile com `mx-4` de margem, e ter largura máxima no desktop (`sm:max-w-lg`)
+- **Textos de título** devem ser menores no mobile: `text-xl md:text-2xl lg:text-3xl`
+- **Padding e espaçamentos** devem aumentar progressivamente: `px-4 md:px-6 lg:px-8`
+- **Imagens e ícones** devem ter `max-w-full` para não estourar o layout
+- Teste sempre redimensionando o navegador para 375px (iPhone) antes de considerar uma tela pronta
+
+---
+
 ## 14. Usuário administrador da TI
 
 Todo sistema criado a partir deste template possui um usuário administrador fixo da TI. Esse usuário é criado automaticamente ao rodar o seed e tem acesso total ao sistema.

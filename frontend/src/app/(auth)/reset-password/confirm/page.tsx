@@ -45,7 +45,7 @@ export default function ResetPasswordConfirmPage() {
 
   if (done) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-cream">
+      <div className="min-h-screen flex items-center justify-center bg-cream px-4 py-8">
         <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-8 text-center">
           <div className="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-7 h-7 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -68,7 +68,7 @@ export default function ResetPasswordConfirmPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream">
+    <div className="min-h-screen flex items-center justify-center bg-cream px-4 py-8">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-cream-dark p-8">
         <div className="mb-6">
           <h1 className="font-display text-2xl text-charcoal">Nova senha</h1>
